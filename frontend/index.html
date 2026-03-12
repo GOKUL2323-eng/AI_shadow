@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow AI | Futuristic Assistant</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (via CDN with configuration) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            black: '#0a0a0a',
+                            dark: '#121212',
+                            blue: '#00f3ff',
+                            red: '#ff003c',
+                            gray: '#2a2a2a',
+                            textPrimary: '#ffffff',
+                            textSecondary: '#a0aef0'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '1', filter: 'drop-shadow(0 0 15px rgba(0, 243, 255, 0.5))' },
+                            '50%': { opacity: '.8', filter: 'drop-shadow(0 0 5px rgba(0, 243, 255, 0.2))' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Markdown & Syntax Highlighting -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="index.css">
+
+    <!-- Framer Motion functionality mapped via standard JS transitions in the vanilla app -->
+</head>
+
+<body
+    class="bg-cyber-black text-cyber-textPrimary font-rajdhani h-screen overflow-hidden selection:bg-cyber-blue selection:text-black">
+
+    <!-- Decorative background elements -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-20">
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyber-blue/10 via-cyber-black to-cyber-black">
+        </div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyber-red/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- MAIN CONTAINER - Views will be swapped here via JS -->
+    <div id="app" class="relative z-10 h-full w-full flex flex-col">
+        <!-- The JS dynamically loads views into this container -->
+    </div>
+
+    <!-- Application Scripts -->
+    <script src="authLogic.js"></script>
+    <script src="chatLogic.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

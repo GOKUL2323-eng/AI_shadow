@@ -1,0 +1,14 @@
+fastapi[standard]
+uvicorn
+motor
+fastapi[standard]
+uvicorn
+motor
+pymongo
+python-jose[cryptography]
+passlib[bcrypt]
+openai
+python-dotenv
+pydantic[email]
+mcp
+google-generativeai
